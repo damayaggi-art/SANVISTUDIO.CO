@@ -60,7 +60,7 @@ const LOGOS={nl:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhQAAAEmCAYAAAA6I
 /* ===== EDIT YOUR DETAILS HERE ===== */
 const SITE={
   owner:"Yagnesh Dama",
-  email:"hello@your-domain.com", instagram:"", behance:"", pinterest:"", linkedin:"",
+  email:"hello@your-domain.com", instagram:"https://www.instagram.com/sanvi.studio.co/", pinterest:"https://pin.it/7w1ItN2uh", threads:"https://www.threads.com/@sanvi.studio.co", facebook:"https://www.facebook.com/profile.php?id=61597627945509",
   location:"Modasa, Dist. Arvalli, Gujarat 383315, India",
   formEndpoint:"" // e.g. https://formspree.io/f/yourID
 };
@@ -148,11 +148,12 @@ function Portfolio(){const [f,setF]=useState("All"),[view,setView]=useState(null
  </Section>}
 
 function Testimonials(){const rail=useRef(null);const move=d=>rail.current.scrollBy({left:d*rail.current.clientWidth/(innerWidth>=768?3:1),behavior:"smooth"});
- return <Section label="TESTIMONIALS" title="Words From Our Clients." intro="Placeholders only. Replace each card with real feedback you have permission to publish.">
-  <div ref={rail} className="rail flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4">{["Logo project","Branding project","Social media project","Packaging project","Campaign project"].map(t=><figure key={t} className="glass snap-start shrink-0 w-full md:w-[calc((100%-2.5rem)/3)] rounded-3xl p-7">
-   <span className="text-xs font-bold iris border rounded-full px-3 py-1" style={{borderColor:"var(--line)"}}>Placeholder</span>
-   <blockquote className="my-6 leading-7">“Add your client’s feedback here: what they needed, how the process felt and what changed.”</blockquote><figcaption><b>Client name</b><p className="mute text-sm">{t}</p></figcaption></figure>)}</div>
-  <div className="flex gap-3 mt-4">{[["ChevronLeft",-1,"Previous"],["ChevronRight",1,"Next"]].map(([i,d,l])=><button key={l} aria-label={l+" testimonial"} onClick={()=>move(d)} className="glass rounded-full p-3"><Icon n={i}/></button>)}</div>
+ return <Section label="TESTIMONIALS" title="Words From Our Clients." intro="These are sample reviews that show the layout. They are not real client feedback.">
+  <div ref={rail} className="rail flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4">{[["Aarav Mehta","Excellent design work! The team understood my vision perfectly and delivered a creative, modern and professional design. Highly recommended!"],["Priya Sharma","Very creative and professional service. I got my logo and social media branding designed, and the results were amazing. Great attention to detail!"],["Rohan Patel","One of the best design experiences! The designs were unique, premium and delivered on time. Definitely a great choice for branding and graphic design."]].map(([n,q])=><figure key={n} className="glass snap-start shrink-0 w-full md:w-[calc((100%-2.5rem)/3)] rounded-3xl p-7">
+   <span className="text-xs font-bold iris border rounded-full px-3 py-1" style={{borderColor:"var(--line)"}}>Sample review</span>
+   <p className="mt-5 font-bold" style={{color:"#e09a00"}} aria-label="5 out of 5 stars">5.0 ★★★★★</p>
+   <blockquote className="my-4 leading-7">“{q}”</blockquote><figcaption><b>{n}</b><p className="mute text-sm">Sample name</p></figcaption></figure>)}</div>
+  <div className="flex md:hidden gap-3 mt-4">{[["ChevronLeft",-1,"Previous"],["ChevronRight",1,"Next"]].map(([i,d,l])=><button key={l} aria-label={l+" testimonial"} onClick={()=>move(d)} className="glass rounded-full p-3"><Icon n={i}/></button>)}</div>
  </Section>}
 
 function Contact(){const empty={name:"",email:"",company:"",service:"",budget:"",message:""};
@@ -172,7 +173,7 @@ function Contact(){const empty={name:"",email:"",company:"",service:"",budget:""
   {err[k]&&<span role="alert" className="block mt-1 text-red-500 font-normal">{err[k]}</span>}</label>;
  return <Section id="contact" label="LET’S CREATE SOMETHING AMAZING." title="Have a Project in Mind?" intro="Let’s turn your ideas into something extraordinary. Tell us about your project and let’s create something memorable together.">
   <div className="grid lg:grid-cols-[1fr_2fr] gap-6">
-   <ul className="glass rounded-3xl p-7 space-y-6 self-start">{[["Email",SITE.email],["Instagram",SITE.instagram||"Add your Instagram"],["Behance",SITE.behance||"Add your Behance"],["Location",SITE.location]].map(([a,b])=><li key={a}><p className="mute text-sm">{a}</p><p className="font-bold break-words">{b}</p></li>)}</ul>
+   <ul className="glass rounded-3xl p-7 space-y-6 self-start">{[["Email",SITE.email],["Instagram","@sanvi.studio.co",SITE.instagram],["Pinterest","View on Pinterest",SITE.pinterest],["Threads","@sanvi.studio.co",SITE.threads],["Facebook","Sanvi Studio on Facebook",SITE.facebook],["Location",SITE.location]].map(([a,b,u])=><li key={a}><p className="mute text-sm">{a}</p><p className="font-bold break-words">{u?<a className="underline" href={u} target="_blank" rel="noreferrer">{b}</a>:b}</p></li>)}</ul>
    <form noValidate onSubmit={submit} className="glass rounded-3xl p-6 md:p-8 grid sm:grid-cols-2 gap-5">
     {field("name","Your Name","input",{autoComplete:"name"})}{field("email","Your Email","input",{type:"email",autoComplete:"email"})}
     {field("company","Company / Brand Name")}{field("service","Select a Service","select",{},[<option key="" value="">Choose one</option>,...SERVICES.map(s=><option key={s[0]}>{s[0]}</option>)])}
@@ -227,7 +228,7 @@ function App(){return <>
    <div><Logo full/></div>
    <div><h3 className="font-bold mb-3">Quick Links</h3>{["Home","About","Services","Portfolio","Contact"].map(n=><a key={n} className="block mute py-1" href={"#"+n.toLowerCase()}>{n}</a>)}</div>
    <div><h3 className="font-bold mb-3">Services</h3>{["Branding","Graphic Design","Social Media","Advertising"].map(n=><a key={n} className="block mute py-1" href="#services">{n}</a>)}</div>
-   <div><h3 className="font-bold mb-3">Follow</h3>{["Instagram","Behance","Pinterest","LinkedIn"].map(n=>{const u=SITE[n.toLowerCase()];return u?<a key={n} className="block mute py-1" href={u} target="_blank" rel="noreferrer">{n}</a>:<span key={n} className="block mute py-1">{n} (link coming soon)</span>})}</div></div>
+   <div><h3 className="font-bold mb-3">Follow</h3>{["Instagram","Threads","Facebook","Pinterest"].map(n=>{const u=SITE[n.toLowerCase()];return u?<a key={n} className="block mute py-1" href={u} target="_blank" rel="noreferrer">{n}</a>:<span key={n} className="block mute py-1">{n} (link coming soon)</span>})}</div></div>
   <p className="mute text-sm mt-10">© 2026 Sanvi Studio. All Rights Reserved.</p>
  </footer></>}
 
